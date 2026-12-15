@@ -8,11 +8,16 @@ repos:
       - id: check-merge-conflict
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.12
+    rev: v0.17.7
     hooks:
       - id: ruff-check
-        args: [--target-version=py37]
       - id: ruff-format
+
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
+    hooks:
+      - id: ty
+        args: ["--isolated", "--group=typechecking"]
 
   - repo: https://github.com/standard/standard
     rev: v17.1.2
@@ -20,13 +25,13 @@ repos:
       - id: standard
 
   - repo: https://github.com/djlint/djLint
-    rev: v1.36.4
+    rev: v1.54.8
     hooks:
       - id: djlint-reformat-jinja
       - id: djlint-jinja
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.2
+    rev: v2.4.3
     hooks:
       - id: codespell
         additional_dependencies:

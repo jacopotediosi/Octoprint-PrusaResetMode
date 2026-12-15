@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "OctoPrint-PrusaResetMode"
-version = "0.1.3"
+version = "0.2.0"
 description = "A simple plugin to prevent your Prusa printer from resetting when OctoPrint connects."
 authors = [
     { name = "Jacopo Tediosi", email = "jacopotediosi@gmail.com" },
@@ -28,6 +28,11 @@ develop = [
     "go-task-bin",
 ]
 
+[dependency-groups]
+typechecking = [
+    "OctoPrint==2.0.3 ; python_version >= '3.9' and python_version < '3.16'",
+]
+
 [project.readme]
 file = "README.md"
 content-type = "text/markdown"
@@ -46,7 +51,18 @@ line-length = 120
 fix = true
 
 [tool.ruff.lint]
-extend-select = ["I"]
+select = [
+    "ALL",
+]
+ignore = [
+    "CPY001", # missing-copyright-notice
+    "D100", # undocumented-public-module
+    "D101", # undocumented-public-class
+    "D104", # undocumented-public-package
+]
+
+[tool.ty.environment]
+python-version = "3.7"
 
 [tool.djlint]
 no_set_formatting=true
