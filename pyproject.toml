@@ -28,6 +28,11 @@ develop = [
     "go-task-bin",
 ]
 
+[dependency-groups]
+typechecking = [
+    "OctoPrint==2.0.3 ; python_version >= '3.9' and python_version < '3.16'",
+]
+
 [project.readme]
 file = "README.md"
 content-type = "text/markdown"
@@ -55,6 +60,9 @@ ignore = [
     "D101", # undocumented-public-class
     "D104", # undocumented-public-package
 ]
+
+[tool.ty.environment]
+python-version = "3.7"
 
 [tool.djlint]
 no_set_formatting=true

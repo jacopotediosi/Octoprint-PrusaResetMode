@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import octoprint.plugin
 from flask import Response, jsonify
 from octoprint.util.version import is_octoprint_compatible
+
+if TYPE_CHECKING:
+    from octoprint.printer import PrinterInterface
 
 # OctoPrint 2.x uses ">>> " as log prefix, OctoPrint 1.x uses "Send: "
 _SEND_LOG_PREFIX = ">>> " if is_octoprint_compatible(">=2") else "Send: "
@@ -13,6 +18,10 @@ class PrusaResetModePlugin(
     octoprint.plugin.TemplatePlugin,
     octoprint.plugin.SimpleApiPlugin,
 ):
+    # Injected by OctoPrint before initialize() runs
+    _plugin_version: str
+    _printer: PrinterInterface
+
     def get_assets(self) -> dict[str, list[str]]:
         """Return the plugin assets."""
         return {"js": ["js/PrusaResetMode.js"], "css": ["css/PrusaResetMode.css"], "less": ["less/PrusaResetMode.less"]}
