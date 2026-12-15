@@ -48,4 +48,8 @@ I've submitted hundreds of PRs to the OctoPrint core and to other plugins, and I
 
 All of this is for free, because I enjoy contributing to open source and being socially useful, but I have bills to pay too.
 
-If you like what you see, if you find one of the plugins I've developed handy, if you sometimes catch yourself thinking "wow, this feature is clean", please consider [supporting me with a donation](https://github.com/sponsors/jacopotediosi).
+If you like what you see, if you find one of the plugins I've developed handy, if you sometimes catch yourself thinking "wow, this feature is clean", please consider supporting me with a donation.
+
+<a href="https://github.com/sponsors/jacopotediosi"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
+<a href="https://ko-fi.com/jacopotediosi"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
+<a href="https://paypal.me/jacopotediosi"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal"></a>
