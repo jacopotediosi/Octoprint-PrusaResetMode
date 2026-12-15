@@ -5,59 +5,72 @@
  * License: AGPLv3
  */
 
-/* global $, ko, _, OctoPrint, OCTOPRINT_VIEWMODELS, PNotify */
-/* eslint camelcase: "off" */
+/* global $, ko, OctoPrint, OCTOPRINT_VIEWMODELS, PNotify */
 
 $(function () {
+  const PLUGIN_IDENTIFIER = 'PrusaResetMode'
+
   function PrusaResetModeViewModel (parameters) {
     const self = this
 
     self.loginState = parameters[0]
-    self.settings = parameters[1]
-    self.access = parameters[2]
+    self.access = parameters[1]
 
-    self.pluginIdentifier = 'PrusaResetMode'
+    self.isReady = ko.observable()
 
-    self.isReady = ko.observable(undefined)
+    self.noticeResolvers = {}
 
-    self.fromCurrentData = function (data) {
-      self._processStateData(data.state)
+    self.fromCurrentData = self.fromHistoryData = function (data) {
+      self.isReady(data.state.flags.ready)
     }
 
-    self.fromHistoryData = function (data) {
-      self._processStateData(data.state)
+    self.onDataUpdaterPluginMessage = function (plugin, data) {
+      const resolveNotice = plugin === PLUGIN_IDENTIFIER && self.noticeResolvers[data.semicolonCommand]
+      if (resolveNotice) {
+        resolveNotice('success', data.message)
+      }
     }
 
-    self._processStateData = function (data) {
-      self.isReady(data.flags.ready)
-    }
+    self.sendSemicolonCommand = function (_data, event) {
+      const { semicolonCommand, label, confirmation, responseTimeout } = event.currentTarget.dataset
 
-    self.sendSemicolonCommand = function (semicolonCommand) {
-      OctoPrint.simpleApiCommand(self.pluginIdentifier, 'sendSemicolonCommand', { semicolonCommand })
-        .done(function (response) {
-          // eslint-disable-next-line no-new
-          new PNotify({
-            title: _.escape(self.pluginName),
-            text: 'Semicolon command sent successfully.\r\nPlease check Terminal for outputs.',
-            type: 'success'
-          })
-        })
-        .fail(function (response) {
-          // eslint-disable-next-line no-new
-          new PNotify({
-            title: _.escape(self.pluginName),
-            text: 'Error sending semicolon command!',
-            type: 'error'
-          })
+      if (self.noticeResolvers[semicolonCommand] || (confirmation && !window.confirm(confirmation))) {
+        return
+      }
+
+      const notice = new PNotify({
+        title: 'Prusa Reset Mode',
+        title_escape: true,
+        text: label + '\nWaiting for the printer response...',
+        text_escape: true,
+        addclass: 'prusaresetmode-notice',
+        type: 'info',
+        hide: false
+      })
+
+      const resolveNotice = function (type, text) {
+        if (self.noticeResolvers[semicolonCommand] === resolveNotice) {
+          delete self.noticeResolvers[semicolonCommand]
+          notice.update({ text: label + '\n' + text, type, hide: true })
+        }
+      }
+      self.noticeResolvers[semicolonCommand] = resolveNotice
+
+      setTimeout(function () {
+        resolveNotice('error', 'No response received from the printer.')
+      }, responseTimeout * 1000)
+
+      OctoPrint.simpleApiCommand(PLUGIN_IDENTIFIER, 'sendSemicolonCommand', { semicolonCommand })
+        .fail(function (jqXHR) {
+          const error = (jqXHR.responseJSON && jqXHR.responseJSON.error) || 'Error sending the command.'
+          resolveNotice('error', error)
         })
     }
   }
 
   OCTOPRINT_VIEWMODELS.push({
     construct: PrusaResetModeViewModel,
-    // ViewModels your plugin depends on, e.g. loginStateViewModel, settingsViewModel, ...
-    dependencies: ['loginStateViewModel', 'settingsViewModel', 'accessViewModel'],
-    // Elements to bind to, e.g. #settings_plugin_PrusaResetMode, #tab_plugin_PrusaResetMode, ...
+    dependencies: ['loginStateViewModel', 'accessViewModel'],
     elements: ['#tab_plugin_PrusaResetMode']
   })
 })

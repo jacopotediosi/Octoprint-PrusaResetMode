@@ -1,1 +1,3 @@
-/* TODO: Have your plugin's CSS files generated to here. */
+.prusaresetmode-notice .ui-pnotify-text {
+  white-space: pre-line;
+}
