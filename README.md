@@ -38,15 +38,14 @@ or manually using this URL:
 
 
 ## Tested On
-I have only tested this plugin with OctoPrint 1.9.3 and my Prusa MK3S+ printer, but it should work with any printer using an ATmega32U2 as USB-serial chip (Prusa MK2, MK2S, MK3, MK3S, MK3S+...).
+I have only tested this plugin with OctoPrint 2.0.3 and my Prusa MK3S+ printer, but it should work with any printer using an ATmega32U2 as USB-serial chip (Prusa MK2, MK2S, MK3, MK3S, MK3S+...).
 
 
-## Support My Efforts
-I, jacopotediosi, programmed this plugin for fun and personal use. I will do my best effort to support those that have issues with it. Please return the favor and leave me a tip if you find this plugin helpful and want me to continue future development.
+## Please consider donating ❤️
+Over the past few years I've spent countless hours in front of my laptop making your experience better. Curious about what that looks like? [Read the story of my journey contributing to OctoPrint](https://medium.com/@jacopotediosi/1001-ways-to-contribute-to-open-source-my-journey-with-octoprint-db29faa07f53).
 
-[![paypal](paypal-with-text.png)](https://paypal.me/jacopotediosi)
+I've submitted hundreds of PRs to the OctoPrint core and to other plugins, and I regularly maintain widely used OctoPrint plugins such as [OctoPrint-Telegram](https://github.com/jacopotediosi/OctoPrint-Telegram) and [OctoPrint-PrettyGCode](https://github.com/jacopotediosi/OctoPrint-PrettyGCode).
 
-<small>No paypal.me? Send funds via PayPal to jacopotediosi&#64;gmail&#46;com
+All of this is for free, because I enjoy contributing to open source and being socially useful, but I have bills to pay too.
 
-You can use [this](https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=jacopotediosi@gmail.com) link too. But the normal PayPal fee will be deducted.
-</small>
+If you like what you see, if you find one of the plugins I've developed handy, if you sometimes catch yourself thinking "wow, this feature is clean", please consider [supporting me with a donation](https://github.com/sponsors/jacopotediosi).
