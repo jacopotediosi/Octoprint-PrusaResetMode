@@ -1,6 +1,3 @@
-# coding=utf-8
-from __future__ import absolute_import
-
 import octoprint.plugin
 from flask import jsonify
 from octoprint.util.version import is_octoprint_compatible
@@ -23,7 +20,7 @@ class PrusaResetModePlugin(
         return True
 
     def get_api_commands(self):
-        return dict(sendSemicolonCommand=["semicolonCommand"])
+        return {"sendSemicolonCommand": ["semicolonCommand"]}
 
     def on_api_command(self, command, data):
         if command == "sendSemicolonCommand":
