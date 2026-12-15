@@ -1,56 +1,68 @@
+from __future__ import annotations
+
 import octoprint.plugin
-from flask import jsonify
+from flask import Response, jsonify
 from octoprint.util.version import is_octoprint_compatible
 
-if is_octoprint_compatible(">=2"):
-    # OctoPrint 2.x uses ">>> " as log prefix
-    _SEND_LOG_PREFIX = ">>> "
-else:
-    # OctoPrint 1.x uses "Send: " as log prefix
-    _SEND_LOG_PREFIX = "Send: "
+# OctoPrint 2.x uses ">>> " as log prefix, OctoPrint 1.x uses "Send: "
+_SEND_LOG_PREFIX = ">>> " if is_octoprint_compatible(">=2") else "Send: "
 
 
 class PrusaResetModePlugin(
-    octoprint.plugin.AssetPlugin, octoprint.plugin.TemplatePlugin, octoprint.plugin.SimpleApiPlugin
+    octoprint.plugin.AssetPlugin,
+    octoprint.plugin.TemplatePlugin,
+    octoprint.plugin.SimpleApiPlugin,
 ):
-    def get_assets(self):
+    def get_assets(self) -> dict[str, list[str]]:
+        """Return the plugin assets."""
         return {"js": ["js/PrusaResetMode.js"], "css": ["css/PrusaResetMode.css"], "less": ["less/PrusaResetMode.less"]}
 
-    def is_template_autoescaped(self):
+    def is_template_autoescaped(self) -> bool:
+        """Enable template autoescaping."""
         return True
 
-    def get_api_commands(self):
+    def get_api_commands(self) -> dict[str, list[str]]:
+        """Return the API commands."""
         return {"sendSemicolonCommand": ["semicolonCommand"]}
 
-    def on_api_command(self, command, data):
+    def on_api_command(self, command: str, data: dict[str, str]) -> tuple[Response, int] | None:
+        """Handle an API command."""
         if command == "sendSemicolonCommand":
-            semicolonCommand = data["semicolonCommand"]
+            semicolon_command = data["semicolonCommand"]
 
             if not self._printer.is_ready():
                 return jsonify({"error": "Printer is not ready"}), 503
 
-            if semicolonCommand not in [";C32u2_FWV", ";C32u2_SNR", ";C32u2_RMD", ";C32u2_RME", ";C2560_RES"]:
+            if semicolon_command not in [";C32u2_FWV", ";C32u2_SNR", ";C32u2_RMD", ";C32u2_RME", ";C2560_RES"]:
                 return jsonify({"error": "Semicolon command not allowed"}), 403
 
             transport = self._printer.get_transport()
             if transport is None:
                 return jsonify(
                     {
-                        "error": "Printer transport not available, please check you are connected to your Prusa via a serial connection"
-                    }
+                        "error": (
+                            "Printer transport not available, "
+                            "please check you are connected to your Prusa via a serial connection"
+                        ),
+                    },
                 ), 503
 
-            transport.write(semicolonCommand.encode() + b"\n")
-            self._printer.log_lines(_SEND_LOG_PREFIX + semicolonCommand)
+            transport.write(semicolon_command.encode() + b"\n")
+            self._printer.log_lines(_SEND_LOG_PREFIX + semicolon_command)
             return jsonify({"success": True}), 200
 
-    def is_api_adminonly(self):
+        return None
+
+    def is_api_adminonly(self) -> bool:
+        """Restrict the API to admins."""
         return True
 
-    def is_api_protected(self):
+    def is_api_protected(self) -> bool:
+        """Require authentication for the API."""
         return True
 
-    def get_update_information(self):
+    def get_update_information(self) -> dict[str, dict[str, str]]:
+        """Return the update configuration."""
         return {
             "PrusaResetMode": {
                 "displayName": "PrusaResetMode Plugin",
@@ -60,7 +72,7 @@ class PrusaResetModePlugin(
                 "user": "jacopotediosi",
                 "repo": "OctoPrint-PrusaResetMode",
                 "pip": "https://github.com/jacopotediosi/OctoPrint-PrusaResetMode/archive/{target_version}.zip",
-            }
+            },
         }
 
 

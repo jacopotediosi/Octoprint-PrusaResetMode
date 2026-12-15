@@ -46,7 +46,15 @@ line-length = 120
 fix = true
 
 [tool.ruff.lint]
-extend-select = ["I"]
+select = [
+    "ALL",
+]
+ignore = [
+    "CPY001", # missing-copyright-notice
+    "D100", # undocumented-public-module
+    "D101", # undocumented-public-class
+    "D104", # undocumented-public-package
+]
 
 [tool.djlint]
 no_set_formatting=true
